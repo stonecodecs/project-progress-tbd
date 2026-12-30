@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ (description or site.description) | escape }}">
+    <meta name="color-scheme" content="light">
+    <title>{% if title != site.name %}{{ title | escape }} · {% endif %}{{ site.name | escape }}</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/style.css">
+    {% if showTeaser %}<script src="/assets/player.js" defer></script>{% endif %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="wordmark" href="/">
+          <img src="/assets/mark.svg" alt="" width="24" height="24">
+          <span>{{ site.name | escape }}</span>
+        </a>
+        <nav class="tabs" aria-label="Site pages">
+          {% for tab in collections.tabs %}
+            <a href="{{ tab.url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>{{ (tab.data.tabLabel or tab.data.title) | escape }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {% if showTeaser and site.teaser.src %}
+        {% include "player.njk" %}
+      {% endif %}
+      <article class="article{% if showTeaser and site.teaser.src %} article--with-teaser{% endif %}">
+        <header class="article-header">
+          <p class="eyebrow">{% if tabLabel == "Paper" %}<span class="status-dot" aria-hidden="true"></span>{% endif %}{{ (eyebrow or site.status) | escape }}</p>
+          <h1>{{ title | escape }}</h1>
+          {% if description %}<p class="lede">{{ description | escape }}</p>{% endif %}
+        </header>
+        <div class="prose">{{ content | safe }}</div>
+      </article>
+    </main>
+
+    <footer class="footer shell">
+      <span>{{ site.name | escape }}</span>
+      <span>Public research notebook</span>
+    </footer>
+  </body>
+</html>

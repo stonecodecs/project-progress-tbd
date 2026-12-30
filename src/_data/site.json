@@ -1,0 +1,11 @@
+{
+  "name": "Research in Progress",
+  "description": "A working paper and public research log.",
+  "status": "Working draft",
+  "teaser": {
+    "src": "/assets/media/teaser.mp4",
+    "poster": "/assets/media/teaser.webp",
+    "label": "Illustrative preview of the research process",
+    "caption": "An illustrative preview of the research process. No experimental data is shown."
+  }
+}

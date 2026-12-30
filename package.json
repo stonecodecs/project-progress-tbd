@@ -1,0 +1,18 @@
+{
+  "name": "research-paper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.2",
+    "geist": "1.10.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
