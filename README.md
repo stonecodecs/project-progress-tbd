@@ -1,6 +1,6 @@
-# Research in Progress
+# Long-Horizon Robot Manipulation in Partially Occluded Scenes using 3D Geometry-Aware Scene Graph Futures
 
-A public working-paper site built with Eleventy. The typography, article width, and video controls are inspired by [Skild AI’s Steel article](https://www.skild.ai/blogs/steel). The starter animation is original and contains no research data.
+Site design inspired by [Skild AI’s Steel article](https://www.skild.ai/blogs/steel).
 
 ## Preview locally
 
@@ -11,10 +11,11 @@ npm run dev
 
 Open the URL printed by Eleventy (normally `http://localhost:8080`). Run `npm test` to check navigation and asset paths both at the domain root and under a GitHub Pages repository path.
 
-## Edit the paper and changelog
+## Edit the paper, changelog, and archive
 
 - `src/index.md` is the paper. Update its `title` and `description`, then replace the starter copy under each section.
 - `src/changelog.md` is the dated log. Add the newest entry first.
+- `src/archive.md` is the Archive tab. Move older ideas there when the main page changes direction. Add each idea as a `<section class="archive-entry" id="short-name">` block, then add a matching `<a href="#short-name">` link in the contents list at the top. Prefix that idea’s section IDs, such as `short-name-method`, so links stay unique.
 - `src/_data/site.json` controls the site name, status label, and teaser. Put your video, poster, and optional English WebVTT captions in `src/assets/media/`, then set the corresponding `teaser.src`, `teaser.poster`, and `teaser.captions` paths (for example, `/assets/media/demo.mp4`). Update the label and caption. Set `showTeaser: false` on the paper page if you don't want a video yet.
 - Add figures, PDFs, or other downloads under `src/assets/` and link to them with `/assets/...` URLs. The build adjusts those URLs for a GitHub Pages project subpath.
 
@@ -46,4 +47,12 @@ A project site normally lives at `https://OWNER.github.io/REPOSITORY/`. The buil
 
 On GitHub, open `src/changelog.md` and click the pencil to edit it. Duplicate the most recent dated entry, put the new entry above it, and update the date, heading, and text. To update the main paper, edit `src/index.md` the same way. Commit to `main` for an immediate deployment trigger, or open a pull request if you'd like to review the update before it goes public.
 
-You can also edit locally and push your commit to `main` with Git. In either case, check **Actions → Deploy research site** for the build and deployment status. The public site updates once the workflow succeeds; saving a file locally does not publish it.
+After editing locally, run this from the project directory:
+
+```sh
+./scripts/publish.sh "Update experimental results"
+```
+
+The script stages all non-ignored changes (including additions and deletions), commits them, pulls any changes made on GitHub, and pushes to `main`. The commit message is optional. If Git reports a conflict, resolve it and finish the rebase before running the script again.
+
+Check **Actions → Deploy research site** for the build and deployment status. The public site updates once the workflow succeeds; saving a file locally does not publish it.

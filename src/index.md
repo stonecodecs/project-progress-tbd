@@ -1,37 +1,42 @@
 ---
 layout: base.njk
-title: Research in Progress
-tabLabel: Paper
+title: Relational Density Fields for Visually Indistinguishable Mass Distributed Objects using Physically Grounded Scene Graphs
+tabLabel: Main
 order: 10
 tags: [tab]
-showTeaser: true
-description: A living draft for the research question, the work behind it, and the evidence as it comes in.
+eyebrow: Current Project
+description: 
 ---
 
 <nav class="section-nav" aria-label="On this page">
   <a href="#motivations">Motivations</a>
-  <a href="#research-question">Question</a>
   <a href="#prior-work">Prior work</a>
-  <a href="#method">Method</a>
-  <a href="#results">Results</a>
+  <a href="#method">Method proposal</a>
+  <a href="#datasets">Datasets</a>
+  <a href="#benchmarks">Benchmarks</a>
+  <a href="#experiments">Experiments</a>
+  <a href="#ablations">Ablations</a>
 </nav>
 
 <h2 id="motivations"><span>01</span> Motivations</h2>
+(WIP)
+Robotic visuomotor policies and vision-language models (VLMs) have become increasingly impressive when predicting physical parameters of objects of differing texture, shape, and material. However, estimates from VLMs only provide an initial estimate of parameters with on over-reliance on visual sensors only. For more 'deceptive' objects, appearance, shape, and material can be virtually indistinguishable from each other through an RGB-D sensor alone. To identify the true physical behaviors of the object, we must inspect the object with the robot and correct physical priors through analyzing new observations during inspection.
 
-The project motivation is still being drafted. This section will explain the problem, who it affects, and why existing approaches leave it open.
+<h2 id="prior-work"><span>02</span> Prior work</h2>
+TODO.
+<b>AP-SysID (Chen et al. 2026)</b> introduces the main problem statement of the varying physics of visually identical objects based on physical parameters such as friction and center of mass. They improve performance and integrate robot-object interaction feedback on a T-block move-to-goal task by regressing physical parameters via lightweight MLP and projecting onto a feasible assembly domain (to correct the unconstrained MLP outputs to the feasible domain) to model the object's physics for more accurate robot manipulation.
 
-<h2 id="research-question"><span>02</span> Research question</h2>
+<h2 id="method"><span>03</span> Method proposal</h2>
+TODO.
 
-The main question has not been published yet. This section will state the hypothesis and what evidence would support or challenge it.
+<h2 id="datasets"><span>04</span> Datasets</h2>
+TODO.
 
-<h2 id="prior-work"><span>03</span> Challenges from prior work</h2>
+<h2 id="benchmarks"><span>05</span> Benchmarks</h2>
+TODO. 
 
-The literature review is pending. This section will link to the relevant papers and distinguish limitations they report from gaps this project aims to test.
+<h2 id="experiments"><span>06</span> Experiments</h2>
+TODO.
 
-<h2 id="method"><span>04</span> Method</h2>
-
-The experimental protocol is not public yet. This section will describe the setup, baselines, metrics, and evaluation procedure.
-
-<h2 id="results"><span>05</span> Experimental results</h2>
-
-No experimental results have been published. When data is available, this section will report the main comparisons, uncertainty, and limitations alongside links to reproducibility materials.
+<h2 id="ablations"><span>07</span> Ablations</h2>
+TODO.

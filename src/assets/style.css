@@ -186,9 +186,14 @@ h1 { font-size: clamp(36px, 6vw, 48px); line-height: 1.04; letter-spacing: -.055
 }
 .section-nav a { text-decoration: none; }
 .section-nav a:hover { text-decoration: underline; }
+.archive-toc { margin-bottom: 8px; }
+.archive-entry { margin-top: 36px; scroll-margin-top: 24px; }
+.archive-entry + .archive-entry { padding-top: 28px; border-top: 1px solid var(--line); }
 .prose h2 { margin-top: 38px; font-size: 18px; line-height: 1.35; letter-spacing: -.015em; scroll-margin-top: 24px; }
-.prose h2 span { color: var(--muted); font: 11px/1 var(--mono); margin-right: 7px; vertical-align: .13em; }
-.prose h3 { margin-top: 24px; font-size: 16px; }
+.prose h2 span, .prose h3 span { color: var(--muted); font: 11px/1 var(--mono); margin-right: 7px; vertical-align: .13em; }
+.prose h3 { margin-top: 24px; font-size: 16px; scroll-margin-top: 24px; }
+.archive-entry > h2 { margin-top: 0; font-size: clamp(22px, 4vw, 28px); line-height: 1.2; letter-spacing: -.03em; }
+.archive-entry-lede { margin-top: 12px; color: var(--text); }
 .prose p { margin: 10px 0 16px; }
 .prose img { max-width: 100%; height: auto; }
 .prose blockquote { margin-inline: 0; padding-left: 18px; border-left: 2px solid var(--line); }

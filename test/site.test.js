@@ -27,22 +27,24 @@ A third, automatically registered tab.
       env: { ...process.env, PAGES_BASE_PATH: prefix },
       stdio: "pipe",
     });
-    const [paper, changelog, artifacts] = await Promise.all(
-      ["index.html", "changelog/index.html", "artifacts/index.html"]
+    const [paper, changelog, archive, artifacts] = await Promise.all(
+      ["index.html", "changelog/index.html", "archive/index.html", "artifacts/index.html"]
         .map((file) => readFile(join(output, file), "utf8")),
     );
-    for (const html of [paper, changelog, artifacts]) {
+    for (const html of [paper, changelog, archive, artifacts]) {
       const tabs = html.match(/<nav class="tabs"[^>]*>([\s\S]*?)<\/nav>/)[1];
       assert.deepEqual([...tabs.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
-        `${prefix}/`, `${prefix}/artifacts/`, `${prefix}/changelog/`,
+        `${prefix}/`, `${prefix}/artifacts/`, `${prefix}/changelog/`, `${prefix}/archive/`,
       ]);
       assert.ok(html.includes(`href="${prefix}/assets/style.css"`));
     }
-    assert.ok(paper.includes(`href="${prefix}/" aria-current="page">Paper`));
+    assert.ok(paper.includes(`href="${prefix}/" aria-current="page">Main`));
     assert.ok(changelog.includes(`href="${prefix}/changelog/" aria-current="page">Changelog`));
+    assert.ok(archive.includes(`href="${prefix}/archive/" aria-current="page">Archive`));
     assert.ok(artifacts.includes(`href="${prefix}/artifacts/" aria-current="page">Artifacts`));
     assert.ok(artifacts.includes("A third, automatically registered tab."));
-    for (const id of ["motivations", "research-question", "prior-work", "method", "results"]) {
+    assert.doesNotMatch(archive, /<video/);
+    for (const id of ["motivations", "prior-work", "method", "datasets", "benchmarks", "experiments", "ablations"]) {
       assert.ok(paper.includes(`<h2 id="${id}"`));
       assert.ok(paper.includes(`href="#${id}"`));
     }

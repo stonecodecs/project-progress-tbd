@@ -9,8 +9,13 @@ description: A record of changes to the draft, experimental protocol, and publis
 
 <ol class="timeline">
   <li>
-    <p class="eyebrow"><time datetime="2026-12-28">December 28, 2026</time></p>
-    <h2>Notebook scaffolded</h2>
-    <p>Created the paper outline and changelog. Research details, footage, and results have not been added yet.</p>
+    <p class="eyebrow"><time datetime="2026-12-29">December 29, 2026</time></p>
+    <h2>Ported GraphWAM explicit memory notes.</h2>
+    <p>Added problem statement, motivations for better memory structures for long-horizon problems, and most relevant prior works.</p>
+  </li>
+  <li>
+    <p class="eyebrow"><time datetime="2026-12-30">December 30, 2026</time></p>
+    <h2>(PLAN TODO) New page on updated idea</h2>
+    <p>Mass density field and physically-aware scene graphs for relational interaction between scene and policy. Will continue updating site main page with literature review, environment setup, initial experimentation of baselines (possible re-implement), new method formalization & figures, and main planned experiments and ablations to run.</p>
   </li>
 </ol>
