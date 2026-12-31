@@ -48,16 +48,11 @@ A third, automatically registered tab.
       assert.ok(paper.includes(`<h2 id="${id}"`));
       assert.ok(paper.includes(`href="#${id}"`));
     }
-    assert.ok(paper.includes(`src="${prefix}/assets/media/teaser.mp4"`));
-    assert.ok(paper.includes(`poster="${prefix}/assets/media/teaser.webp"`));
-    const playerScript = await readFile(join(output, "assets/player.js"), "utf8");
-    for (const [, control] of playerScript.matchAll(/get\("([^"]+)"\)/g)) {
-      if (control !== "captions") assert.match(paper, new RegExp(`\\bdata-${control}(?=[\\s=>])`));
-    }
+    assert.doesNotMatch(paper, /<video/);
     assert.doesNotMatch(changelog, /<video/);
     for (const asset of [
       "fonts/Geist-Variable.woff2", "fonts/GeistMono-Regular.woff2", "fonts/OFL.txt",
-      "mark.svg", "media/teaser.mp4", "media/teaser.webp", "style.css", "player.js",
+      "mark.svg", "style.css",
     ]) {
       assert.ok((await stat(join(output, "assets", asset))).size > 0, asset);
     }
